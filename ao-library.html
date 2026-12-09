@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>総合型選抜のテーマを見つける｜動画・音声ライブラリー</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FFF8F0;
+    --warm-orange: #E07B3A;
+    --text-dark: #2D2015;
+    --text-mid: #5A4A3A;
+    --text-light: #8A7A6A;
+    --section1-bg: #EBF6F3;
+    --section1-accent: #2DA58E;
+    --section2-bg: #FFF4E0;
+    --section2-accent: #D4883A;
+    --card-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    line-height: 1.8;
+    font-size: 15px;
+  }
+
+  /* ========== HERO ========== */
+  .hero {
+    background: linear-gradient(135deg, #FFF0DC 0%, #FFE4C4 60%, #FFD5A8 100%);
+    padding: 56px 24px 48px;
+    text-align: center;
+    border-bottom: 3px solid #F0C090;
+  }
+  .hero .okasan-tag {
+    display: inline-block;
+    background: var(--warm-orange);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-size: clamp(22px, 5vw, 36px);
+    font-weight: 900;
+    color: #3A2010;
+    line-height: 1.4;
+    margin-bottom: 8px;
+  }
+  .hero h1 span { color: var(--warm-orange); }
+  .hero .subtitle {
+    font-size: 13px;
+    color: var(--text-mid);
+    letter-spacing: 0.5px;
+    margin-bottom: 28px;
+  }
+  .hero .okasan-bubble {
+    display: inline-block;
+    background: white;
+    border: 2px solid #F0C090;
+    border-radius: 20px 20px 20px 4px;
+    padding: 14px 22px;
+    font-size: 17px;
+    font-weight: 700;
+    color: #3A2010;
+    box-shadow: 0 4px 16px rgba(224,123,58,0.15);
+    margin-bottom: 24px;
+    max-width: 480px;
+  }
+
+  /* ========== CONTAINER ========== */
+  .container { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+
+  /* ========== INTRO ========== */
+  .intro-section {
+    background: white;
+    border-radius: 16px;
+    padding: 32px;
+    margin: 32px auto;
+    max-width: 760px;
+    box-shadow: var(--card-shadow);
+  }
+  .intro-section p { margin-bottom: 14px; color: var(--text-mid); }
+  .intro-section .cta-line {
+    background: #FFF0DC;
+    border-left: 4px solid var(--warm-orange);
+    padding: 12px 18px;
+    border-radius: 0 8px 8px 0;
+    font-weight: 700;
+    color: #3A2010;
+    margin-top: 20px;
+  }
+
+  /* ========== STEP TABLE ========== */
+  .step-section {
+    max-width: 760px;
+    margin: 0 auto 36px;
+    padding: 0 20px;
+  }
+  .step-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--warm-orange);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .step-table {
+    width: 100%;
+    border-collapse: collapse;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+  }
+  .step-table thead tr { background: #3A2010; color: white; }
+  .step-table thead th {
+    padding: 12px 16px;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: left;
+  }
+  .step-table tbody tr:nth-child(odd) { background: white; }
+  .step-table tbody tr:nth-child(even) { background: #FAFAF8; }
+  .step-table tbody td { padding: 13px 16px; border-bottom: 1px solid #F0EAE0; }
+  .step-table tbody td:first-child { font-weight: 700; color: var(--warm-orange); white-space: nowrap; }
+  .step-table tbody td:last-child { color: #2DA58E; font-weight: 500; }
+
+  /* ========== SECTION WRAPPER ========== */
+  .big-section {
+    max-width: 760px;
+    margin: 0 auto 40px;
+    padding: 0 20px;
+  }
+  .section-banner {
+    border-radius: 14px 14px 0 0;
+    padding: 20px 28px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .section-banner.green { background: #1A8870; }
+  .section-banner.orange { background: #C47030; }
+  .section-banner .icon { font-size: 28px; }
+  .section-banner .section-title-wrap {}
+  .section-banner .section-label {
+    font-size: 11px;
+    color: rgba(255,255,255,0.7);
+    font-weight: 700;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 2px;
+  }
+  .section-banner h2 {
+    font-size: clamp(18px, 3.5vw, 24px);
+    font-weight: 900;
+    color: white;
+    line-height: 1.3;
+  }
+  .section-banner .target-badge {
+    margin-left: auto;
+    background: rgba(255,255,255,0.2);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+  .section-body {
+    border-radius: 0 0 14px 14px;
+    padding: 24px;
+  }
+  .section-body.green { background: var(--section1-bg); }
+  .section-body.orange { background: var(--section2-bg); }
+
+  /* ========== FIELD CARDS ========== */
+  .field-grid { display: flex; flex-direction: column; gap: 12px; }
+  details.field-card { border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+  details.field-card summary {
+    padding: 16px 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    list-style: none;
+    user-select: none;
+    transition: filter 0.15s;
+  }
+  details.field-card summary::-webkit-details-marker { display: none; }
+  details.field-card summary:hover { filter: brightness(0.97); }
+  details.field-card summary .field-emoji { font-size: 22px; flex-shrink: 0; }
+  details.field-card summary .field-name {
+    font-size: 16px;
+    font-weight: 900;
+    flex: 1;
+  }
+  details.field-card summary .arrow {
+    font-size: 12px;
+    color: rgba(0,0,0,0.3);
+    transition: transform 0.2s;
+    flex-shrink: 0;
+  }
+  details[open].field-card summary .arrow { transform: rotate(90deg); }
+  details.field-card summary .channel-count {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 8px;
+    background: rgba(0,0,0,0.08);
+    border-radius: 10px;
+    color: rgba(0,0,0,0.5);
+  }
+
+  /* Field colors */
+  .fc-bungaku summary { background: #E0F0EE; } .fc-bungaku .field-name { color: #1A6B6B; }
+  .fc-rekishi summary { background: #EDE8F5; } .fc-rekishi .field-name { color: #5A3A8A; }
+  .fc-hogaku summary { background: #E5EBF7; } .fc-hogaku .field-name { color: #2A4A8A; }
+  .fc-keizai summary { background: #E5F2E5; } .fc-keizai .field-name { color: #2A6A2A; }
+  .fc-shakai summary { background: #FEF0E0; } .fc-shakai .field-name { color: #8A5020; }
+  .fc-kyoiku summary { background: #FEF8E0; } .fc-kyoiku .field-name { color: #7A5A10; }
+  .fc-sugaku summary { background: #E5EEF7; } .fc-sugaku .field-name { color: #1A4A7A; }
+  .fc-seibutsu summary { background: #E5F5EC; } .fc-seibutsu .field-name { color: #1A6A3A; }
+  .fc-kogaku summary { background: #E0F0EE; } .fc-kogaku .field-name { color: #1A5A6A; }
+  .fc-kenchiku summary { background: #F7E8F3; } .fc-kenchiku .field-name { color: #7A2A6A; }
+  .fc-bunri summary { background: #EEE8F5; } .fc-bunri .field-name { color: #4A2A8A; }
+
+  .field-content { background: white; padding: 20px 24px; }
+
+  /* Channel card */
+  .channel { margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid #F0EAE0; }
+  .channel:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+  .channel-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #3A2010;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .channel-title .media-badge {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: #F0EAE0;
+    color: var(--text-light);
+  }
+  .channel-desc { font-size: 13.5px; color: var(--text-mid); margin-bottom: 12px; }
+  .rec-links { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+  .rec-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #1A6B9A;
+    text-decoration: none;
+    padding: 6px 12px;
+    background: #EEF5FA;
+    border-radius: 20px;
+    width: fit-content;
+    transition: background 0.15s;
+  }
+  .rec-link:hover { background: #D5E8F5; }
+  .rec-link .play-icon { font-size: 10px; }
+  .kagaku-tag {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-light);
+    padding: 2px 10px;
+    background: #F5F0E8;
+    border-radius: 10px;
+    display: inline-block;
+  }
+
+  /* ========== POINT BOX ========== */
+  .point-box {
+    background: #FFFCF0;
+    border: 2px solid #F0C870;
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin: 20px 0;
+  }
+  .point-title {
+    font-size: 15px;
+    font-weight: 900;
+    color: #7A5A00;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .point-box p { font-size: 13.5px; color: var(--text-mid); margin-bottom: 10px; }
+  .example-list {
+    list-style: none;
+    margin: 10px 0 10px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .example-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--text-mid);
+    padding: 6px 12px;
+    background: white;
+    border-radius: 8px;
+    border-left: 3px solid #F0C870;
+  }
+  .example-list li::before { content: '◆'; color: #D4A030; font-size: 9px; margin-top: 4px; flex-shrink: 0; }
+  .point-conclusion {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #5A4A00;
+    padding: 10px 16px;
+    background: #FFF3C0;
+    border-radius: 8px;
+    margin-top: 10px;
+  }
+
+  /* ========== RESOURCE TABLE ========== */
+  .resource-table { width: 100%; border-collapse: collapse; margin-top: 16px; border-radius: 10px; overflow: hidden; box-shadow: var(--card-shadow); }
+  .resource-table thead tr { background: #5A4030; color: white; }
+  .resource-table thead th { padding: 10px 14px; font-size: 12px; font-weight: 700; text-align: left; }
+  .resource-table tbody tr:nth-child(odd) { background: white; }
+  .resource-table tbody tr:nth-child(even) { background: #FDFAF7; }
+  .resource-table tbody td { padding: 11px 14px; border-bottom: 1px solid #F0EAE0; font-size: 13px; vertical-align: top; }
+  .resource-table td:first-child { font-weight: 700; color: #3A2010; white-space: nowrap; }
+  .resource-table td:last-child { text-align: center; }
+  .resource-table a.open-btn {
+    display: inline-block;
+    background: var(--warm-orange);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 14px;
+    border-radius: 20px;
+    text-decoration: none;
+  }
+  .resource-table a.open-btn:hover { background: #C06A28; }
+
+  /* ========== OUTRO ========== */
+  .outro {
+    max-width: 760px;
+    margin: 0 auto 60px;
+    padding: 0 20px;
+  }
+  .outro-card {
+    background: linear-gradient(135deg, #FFF0DC, #FFE4C4);
+    border-radius: 16px;
+    padding: 30px 32px;
+    text-align: center;
+    border: 2px solid #F0C090;
+    box-shadow: 0 4px 20px rgba(224,123,58,0.15);
+  }
+  .outro-card .okasan-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--warm-orange);
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+  }
+  .outro-card p {
+    font-size: 17px;
+    font-weight: 700;
+    color: #3A2010;
+    line-height: 1.8;
+    margin-bottom: 20px;
+  }
+
+  /* ========== RESPONSIVE ========== */
+  @media (max-width: 600px) {
+    .hero { padding: 40px 16px 36px; }
+    .section-banner .target-badge { display: none; }
+    .step-table thead th:last-child,
+    .step-table tbody td:last-child { display: none; }
+    .intro-section, .section-body { padding: 20px 18px; }
+    .field-content { padding: 16px 18px; }
+    .outro-card { padding: 24px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="okasan-tag">👓 おかんより</div>
+  <h1>総合型選抜の<span>テーマ</span>を見つける<br>動画・音声ライブラリー</h1>
+  <p class="subtitle">YouTube &amp; Podcast ｜ ながら聴きOK ｜ 無料</p>
+  <div class="okasan-bubble">
+    テーマ、まだ決まってへんくて当然やで。大丈夫。
+  </div>
+</div>
+
+<!-- INTRO -->
+<div class="container">
+  <div class="intro-section">
+    <p>「何かしなきゃ」って焦る気持ち、わかるで。でも、いきなり「テーマを決めよう！」ってなっても、なかなか出てこーへんやんか。まず学問の面白い話を、ゆるーく聴いてみるのが近道やで。</p>
+    <p>テーマって、探すもんじゃなくて、「あ、これ面白い」って気づくもんやと思うねん。ニュースや授業でも「あ、これ関係あるかも」ってアンテナが立ちはじめたら、それがテーマの入口やで。</p>
+    <p>このライブラリーに集めたのは、文系・理系・文理融合、幅広い分野の「面白い話」ばかり。YouTubeやPodcastで、ながら聴きできるものを選んだから、まずは気になるジャンルをのぞいてみてな。</p>
+    <div class="cta-line">
+      💬 「テーマをもっと絞り込みたい」「志望校に合わせて深堀りしたい」、そんなときは公式LINEで聞いてな。
+      <div style="margin-top:10px; font-weight:400; font-size:13px; color:#5A4A3A; display:flex; flex-direction:column; gap:5px;">
+        <span>▶ 志望校ではどんな学びができるか</span>
+        <span>▶ その内容理解につながるコンテンツの提案</span>
+        <span>▶ 問いをつくるヒント</span>
+      </div>
+      <div style="margin-top:10px; font-size:13px; font-weight:700; color:#3A2010;">…を一緒に考えるで！志望校に合ったテーマ設定しよな！</div>
+    </div>
+  </div>
+</div>
+
+<!-- 4-STEP TABLE -->
+<div class="step-section">
+  <div class="step-label">◆ テーマ探しの4ステップ</div>
+  <table class="step-table">
+    <thead>
+      <tr><th>ステップ</th><th>やること</th><th>ゴール</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>① 学問を知る</td><td>動画・音声をゆるく眺める</td><td>「なんか面白い」を見つける</td></tr>
+      <tr><td>② 気になる</td><td>気になる分野を少し深掘りする</td><td>「なぜ？」という問いに気づく</td></tr>
+      <tr><td>③ つながる</td><td>問いと自分の体験・関心を結びつける</td><td>テーマの輪郭が見えてくる</td></tr>
+      <tr><td>④ 問いが育つ</td><td>探究・実績活動へつなげる</td><td>志望理由の核ができる</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ===== SECTION 1: 興味から ===== -->
+<div class="big-section">
+  <div class="section-banner green">
+    <div class="icon">🔍</div>
+    <div class="section-title-wrap">
+      <span class="section-label">STEP 1</span>
+      <h2>【興味からテーマを探す】</h2>
+    </div>
+    <div class="target-badge">学部が決まっていない人向け</div>
+  </div>
+  <div class="section-body green">
+    <div class="field-grid">
+
+      <!-- 1. 文学・言語・文化 -->
+      <details class="field-card fc-bungaku">
+        <summary>
+          <span class="field-emoji">📚</span>
+          <span class="field-name">文学・言語・文化</span>
+          <span class="channel-count">2チャンネル</span>
+          <span class="arrow">▶</span>
+        </summary>
+        <div class="field-content">
+          <div class="channel">
+            <div class="channel-title">ゆる言語学ラジオ <span class="media-badge">YouTube・Podcast</span></div>
+            <p class="channel-desc">言語って、なんでこんなに面白いんだろう？「知らない」と「わからない」は違う意味？方言はなぜ生まれる？日本語・外国語の「なぜ？」をゆるく掘り下げる人気ラジオ。</p>
+            <div class="rec-links">
+              <a class="rec-link" href="https://www.youtube.com/watch?v=Z0KLBPiRrOY" target="_blank"><span class="play-icon">▶</span>「人は無知の量を誇るべき」</a>
+              <a class="rec-link" href="https://www.youtube.com/watch?v=54szkFutSwE" target="_blank"><span class="play-icon">▶</span>「上司は光の速さで移動している」（第1回）</a>
+              <a class="rec-link" href="https://www.youtube.com/watch?v=AVefZ992Wt0" target="_blank"><span class="play-icon">▶</span>「全然大丈夫」は間違いじゃない！？</a>
+            </div>
+            <span class="kagaku-tag">言語学 ／ 認知科学 ／ 文化人類学</span>
+          </div>
+          <div class="channel">
+            <div class="channel-title">MrFuji from Japan <span class="media-badge">YouTube</span></div>
+            <p class="channel-desc">外国人の目に映る「日本のふつう」が、実はすごく不思議。あたり前だと思っていた日本の文化が、外から見ると全然違って見える。文化を「研究する」って、こういうことなのかも。</p>
+            <div class="rec-links">
+              <a class="rec-link" href="https://www.youtube.com/watch?v=UeQhyy-Xlog" target="_blank"><span class="play-icon">▶</span>「外国人が語る日本語の素晴らしさ」</a>
+            </div>
+            <span class="kagaku-tag">文化研究 ／ 比較文化学 ／ 国際関係学</span>
+          </div>
+        </div>
+      </details>
+
+      <!-- 2. 歴史・哲学・思想 -->
+      <details class="field-card fc-rekishi">
+        <summary>
+          <span class="field-emoji">🏛️</span>
+          <span class="field-name">歴史・哲学・思想</span>
+          <span class="channel-count">2チャンネル</span>
+          <span class="arrow">▶</span>
+        </summary>
+        <div class="field-content">
+          <div class="channel">
+            <div class="channel-title">COTEN RADIO <span class="media-badge">Podcast・YouTube</span></div>
+            <p class="channel-desc">歴史の授業では習わなかった「人物の本音」と「時代のリアル」。やなせたかしはなぜアンパンマンを描いたのか。民主主義はいつ、どこで、なぜ生まれたのか。</p>
+            <div class="rec-links">
+              <a class="rec-link" href="https://www.youtube.com/watch?v=uJV0OXHBqgA" target="_blank"><span class="play-icon">▶</span>「やなせたかしとアンパンマン」</a>
+              <a class="rec-link" href="https://www.youtube.com/watch?v=cewrLaqwITA" target="_blank"><span class="play-icon">▶</span>「奇想天外！民主主義の歴史」</a>
+              <a class="rec-link" href="https://www.youtube.com/watch?v=Pl14WtRlfRU" target="_blank"><span class="play-icon">▶</span>「翔べ！ジャンヌ・ダルク」</a>
+            </div>
+            <span class="kagaku-tag">歴史学 ／ 哲学 ／ 社会学</span>
+          </div>
+          <div class="channel">
+            <div class="channel-title">ゆる哲学ラジオ <span class="media-badge">YouTube・Podcast</span></div>
+            <p class="channel-desc">「正義って何？」「幸せって何？」難しそうな哲学の問いを、雑談みたいに話してくれるラジオ。専門知識ゼロで楽しめて、気づいたら哲学の世界に引き込まれている。</p>
+            <div class="rec-links">
+              <a class="rec-link" href="https://www.youtube.com/@yurutetsugaku" target="_blank"><span class="play-icon">▶</span>チャンネルで視聴</a>
+            </div>
+            <span class="kagaku-tag">哲学 ／ 倫理学 ／ 思想史</span>
+          </div>
+        </div>
+      </details>
+
+      <!-- 3. 法学・政治・国際関係 -->
+      <details class="field-card fc-hogaku">
+        <summary>
+          <span class="field-emoji">⚖️</span>
+          <span class="field-name">法学・政治・国際関係</span>
+          <span class="channel-count">2チャンネル</span>
+          <span class="arrow">▶</span>
+        </summary>
+        <div class="field-content">
+          <div class="channel">
+            <div class="channel-title">バイリンガルニュース <span class="media-badge">Podcast</span></div>
+            <p class="channel-desc">日本語と英語を交えながら、世界のニュースをゆるく語るPodcast。国際情勢・他の国の価値観・文化のちがいに、気づいたら詳しくなっている。外国語が好きな人にも。</p>
+            <div class="rec-links">
+              <a class="rec-link" href="https://bilingualnews.jp/podcast" target="_blank"><span class="play-icon">▶</span>番組サイトで聴く</a>
+            </div>
+            <span class="kagaku-tag">国際関係学 ／ 外国語学 ／ 政治学</span>
+          </div>
+          <div class="channel">
+            <div class="channel-title">聴いて旅するアメリカとスペイン <span class="media-badge">Podcast</span></div>
+            <p class="channel-desc">旅行気分でアメリカとスペインの文化・社会を知れるPodcast。「なんでこの国はこうなの？」という視点が、文化研究の入口になる。</p>
+            <div class="rec-links">
+              <a class="rec-link" href="https://open.spotify.com/show/11fUlwhrV819Qili47HXYN" target="_blank"><span class="play-icon">▶</span>Spotifyで聴く</a>
+            </div>
+            <span class="kagaku-tag">文化研究 ／ 国際理解 ／ 外国語学</span>
+          </div>
+        </div>
+      </details>
+
+      <!-- 4. 経済・経営・商学 -->
+      <details class="field-card fc-keizai">
+        <summary>
+          <span class="field-emoji">💡</span>
+          <span class="field-name">経済・経営・商学</span>
+          <span class="channel-count">2チャンネル</span>
+          <span class="arrow">▶</span>
+        </summary>
+        <div class="field-content">
+          <div class="channel">
+            <div class="channel-title">PIVOT <span class="media-badge">YouTube</span></div>
+            <p class="channel-desc">経済・経営の最前線で活躍する人たちが、リアルな話をするYouTube。「お金って何？」「会社ってどう動いてるの？」が面白くなってくる。</p>
+            <div class="rec-links">
+              <a class="rec-link" href="https://www.youtube.com/watch?v=yLC37kmbirE" target="_blank"><span class="play-icon">▶</span>「子どもの金融リテラシーを高める授業」</a>
+            </div>
+            <span class="kagaku-tag">経済学 ／ 経営学 ／ 金融論</span>
+          </div>
+          <div class="channel">
+            <div class="channel-title">ReHacQ <span class="media-badge">YouTube</span></div>
+            <p class="channel-desc">社会問題・経済・働き方など、今の社会で起きていることを深掘りするYouTube。ゲストの話を聞いているうちに、社会学や政策の面白さが見えてくる。</p>
+            <div class="rec-links">
+              <a class="rec-link" href="https://www.youtube.com/watch?v=N-QvIzuwk8s" target="_blank"><span class="play-icon">▶</span>「メディア＆科学リテラシー講座・高校出張授業」</a>
+            </div>
+            <span class="kagaku-tag">経済学 ／ 社会学 ／ 政治学</span>
+          </div>
+        </div>
+      </details>
+
+      <!-- 5. 社会学・社会福祉 -->
+      <details class="field-card fc-shakai">
+        <summary>
+          <span class="field-emoji">🤝</span>
+          <span class="field-name">社会学・社会福祉</span>
+          <span class="channel-count">2チャンネル</span>
+          <span class="arrow">▶</span>
+        </summary>
+        <div class="field-content">
+          <div class="channel">
+            <div class="channel-title">ビヨンディ〜"ちがう"を話そう〜 <span class="media-badge">Podcast</span></div>
+            <p class="channel-desc">障害・国籍・ジェンダーなど、様々な「ちがい」を持つ人の話を聴くPodcast。「多様性」ってよく聞くけど、実際にはどういうこと？それを学問として考えると、社会学・社会福祉学になる。</p>
+            <div class="rec-links">
+              <a class="rec-link" href="https://note.com/borderlesshouse/n/n510418dd8e47" target="_blank"><span class="play-icon">▶</span>「学校給食の牛乳から考える『当たり前』の疑問」</a>
+            </div>
+            <span class="kagaku-tag">社会学 ／ 社会福祉学 ／ 多文化共生</span>
+          </div>
+          <div class="channel">
+            <div class="channel-title">ハタラク×JAPAN <span class="media-badge">Podcast・YouTube</span></div>
+            <p class="channel-desc">日本で働く外国人のリアルな声を聴けるコンテンツ。「外国人が働きやすい社会ってどんな社会？」という問いから、社会政策・移民研究・労働経済学につながっていく。</p>
+            <div class="rec-links">
+              <a class="rec-link" href="https://www.youtube.com/channel/UCAM59iRadHy8324BpJOCYRg" target="_blank"><span class="play-icon">▶</span>チャンネルで外国人の働き方を見る</a>
+            </div>
+            <span class="kagaku-tag">社会政策 ／ 労働経済学 ／ 移民研究</span>
+          </div>
+        </div>
+      </details>
+
+      <!-- 6. 教育学・心理学・人間科学 -->
+      <details class="field-card fc-kyoiku">
+        <summary>
+          <span class="field-emoji">🧠</span>
+          <span class="field-name">教育学・心理学・人間科学</span>
+          <span class="channel-count">1チャンネル</span>
+          <span class="arrow">▶</span>
+        </summary>
+        <div class="field-content">
+          <div class="channel">
+            <div class="channel-title">超リアルな行動心理学 <span class="media-badge">YouTube・Voicy</span></div>
+            <p class="channel-desc">「なんで人ってこうなるの？」を心理学で解説してくれるチャンネル。認知バイアス・行動経済学など、日常の「あるある」が学問につながる。心理学・人間科学系の学部への興味が自然と湧いてくる。</p>
+            <div class="rec-links">
+              <a class="rec-link" href="https://open.spotify.com/show/4sfV3jzmBMzD6XZIaqyKWf" target="_blank"><span class="play-icon">▶</span>Spotifyで聴く</a>
+            </div>
+            <span class="kagaku-tag">心理学 ／ 行動経済学 ／ 認知科学</span>
+          </div>
+        </div>
+      </details>
+
+      <!-- 7. 数学・物理・化学 -->
+      <details class="field-card fc-sugaku">
+        <summary>
+          <span class="field-emoji">🔭</span>
+          <span class="field-name">数学・物理・化学</span>
+          <span class="channel-count">2チャンネル</span>
+          <span class="arrow">▶</span>
+        </summary>
+        <div class="field-content">
+          <div class="channel">
+            <div class="channel-title">ヨビノリ <span class="media-badge">YouTube</span></div>
+            <p class="channel-desc">東大院卒の講師が、数式なしでも楽しめる理系の話をするYouTube。量子力学・相対性理論・宇宙論……「難しそう」と思っていた内容が、急に面白く見えてくる。</p>
+            <div class="rec-links">
+              <a class="rec-link" href="https://www.youtube.com/watch?v=s3uQk3pF3wo" target="_blank"><span class="play-icon">▶</span>「数式なしでもしっかり学ぶ量子力学」</a>
+            </div>
+            <span class="kagaku-tag">数学 ／ 物理学 ／ 工学</span>
+          </div>
+          <div class="channel">
+            <div class="channel-title">ゆる天文学ラジオ <span class="media-badge">YouTube・Podcast</span></div>
+            <p class="channel-desc">ブラックホール・宇宙の果て・ビッグバン……スケールの大きすぎる話を、ゆるーく雑談してくれるラジオ。「宇宙ってどうなってるの？」という好奇心が、物理学・宇宙科学への扉になる。</p>
+            <div class="rec-links">
+              <a class="rec-link" href="https://www.youtube.com/watch?v=izvmXHz_Kb8" target="_blank"><span class="play-icon">▶</span>「天文学の未来はとても暗い……ので興味を持ってください」</a>
+            </div>
+            <span class="kagaku-tag">天文学 ／ 物理学 ／ 宇宙科学</span>
+          </div>
+        </div>
+      </details>
+
+      <!-- 8. 生物学・生命科学・農学・環境 -->
+      <details class="field-card fc-seibutsu">
+        <summary>
+          <span class="field-emoji">🌱</span>
+          <span class="field-name">生物学・生命科学・農学・環境</span>
+          <span class="channel-count">4チャンネル</span>
+          <span class="arrow">▶</span>
+        </summary>
+        <div class="field-content">
+          <div class="channel">
+            <div class="channel-title">サイエントーク <span class="media-badge">Podcast・YouTube</span></div>
+            <p class="channel-desc">「クラゲって脳がないのに眠るの？」「睡眠って、なんで必要なの？」研究者ふたりが最新科学をゆるく話すPodcast。教科書の外にある生命の不思議が楽しい。</p>
+            <div class="rec-links">
+              <a class="rec-link" href="https://open.spotify.com/show/7xSdoDeakt5aMs7s31GVsz" target="_blank"><span class="play-icon">▶</span>「睡眠ってなんで必要？脳が無いクラゲだって眠る。」</a>
+            </div>
+            <span class="kagaku-tag">生物学 ／ 生命科学 ／ 医学</span>
+          </div>
+          <div class="channel">
+            <div class="channel-title">ゆる生態学ラジオ <span class="media-badge">YouTube・Podcast</span></div>
+            <p class="channel-desc">生き物と環境のつながりを、ゆるく掘り下げるラジオ。「なんでこの生き物はここにいるの？」という問いが、生態学・環境学につながる。農業・食料問題・気候変動にも話が広がる。</p>
+            <div class="rec-links">
+              <a class="rec-link" href="https://www.youtube.com/@yuruseitai" target="_blank"><span class="play-icon">▶</span>チャンネルで生き物の生態を探す</a>
+            </div>
+            <span class="kagaku-tag">生態学 ／ 農学 ／ 環境学</span>
+          </div>
+          <div class="channel">
+            <div class="channel-title">ノウカノタネ <span class="media-badge">YouTube・Podcast</span></div>
+            <p class="channel-desc">「輸入が全部止まったら、日本は何人養えるの？」農業・食料・環境問題を、リアルな数字と視点で語るコンテンツ。農学・農業経済・食料政策の面白さが見えてくる。</p>
+            <div class="rec-links">
+              <a class="rec-link" href="https://open.spotify.com/show/7EOy8IQKj6UrmtzBhGK5WQ" target="_blank"><span class="play-icon">▶</span>「輸入が止まったら、日本は何人養える？」</a>
+            </div>
+            <span class="kagaku-tag">農学 ／ 農業経済学 ／ 食料政策</span>
+          </div>
+          <div class="channel">
+            <div class="channel-title">放課後の理科室 <span class="media-badge">Podcast・YouTube</span></div>
+            <p class="channel-desc">「青年期にスポーツをすると、大人になってからどう変わるの？」生命科学・スポーツ科学・身体のしくみを、やさしく語るコンテンツ。</p>
+            <div class="rec-links">
+              <a class="rec-link" href="https://open.spotify.com/show/21u9yxeRs1OOc89OYwZwrY" target="_blank"><span class="play-icon">▶</span>「青年期の運動が成人後に与える影響」</a>
+            </div>
+            <span class="kagaku-tag">生命科学 ／ スポーツ科学 ／ 医学</span>
+          </div>
+        </div>
+      </details>
+
+      <!-- 9. 工学・情報・AI -->
+      <details class="field-card fc-kogaku">
+        <summary>
+          <span class="field-emoji">💻</span>
+          <span class="field-name">工学・情報・AI</span>
+          <span class="channel-count">1チャンネル</span>
+          <span class="arrow">▶</span>
+        </summary>
+        <div class="field-content">
+          <div class="channel">
+            <div class="channel-title">ゆるコンピュータ科学ラジオ <span class="media-badge">YouTube・Podcast</span></div>
+            <p class="channel-desc">コンピュータってどうやって動いているの？AIって、実は何をしているの？プログラミング経験ゼロでも楽しめる、情報学・工学への入口。</p>
+            <div class="rec-links">
+              <a class="rec-link" href="https://www.youtube.com/watch?v=UZ2P2dDqZmY" target="_blank"><span class="play-icon">▶</span>「コンピュータ科学をやるのに、コンピュータは不要」（第1回）</a>
+            </div>
+            <span class="kagaku-tag">情報学 ／ 工学 ／ AI研究</span>
+          </div>
+        </div>
+      </details>
+
+      <!-- 10. 建築・デザイン・芸術 -->
+      <details class="field-card fc-kenchiku">
+        <summary>
+          <span class="field-emoji">🎨</span>
+          <span class="field-name">建築・デザイン・芸術</span>
+          <span class="channel-count">2チャンネル</span>
+          <span class="arrow">▶</span>
+        </summary>
+        <div class="field-content">
+          <div class="channel">
+            <div class="channel-title">ゆっくり建築 <span class="media-badge">YouTube</span></div>
+            <p class="channel-desc">映画や実在の建物を題材に、建築の歴史・構造・デザインを解説するYouTube。「チャーリーとチョコレート工場」の工場建築はどんな意味がある？建築って、アートと工学が合体したものだと実感できる。</p>
+            <div class="rec-links">
+              <a class="rec-link" href="https://www.youtube.com/@%E3%82%86%E3%81%A3%E3%81%8F%E3%82%8A%E5%BB%BA%E7%AF%89" target="_blank"><span class="play-icon">▶</span>「映画『チャーリーとチョコレート工場』の建築・デザイン」</a>
+            </div>
+            <span class="kagaku-tag">建築学 ／ 空間デザイン ／ 都市工学</span>
+          </div>
+          <div class="channel">
+            <div class="channel-title">いろラジ <span class="media-badge">Podcast・YouTube</span></div>
+            <p class="channel-desc">色って、心と関係があるって知ってた？「子どもたちの色選びと心理」「色と文化のちがい」など、色彩学・芸術・デザインの面白さに出会えるラジオ。</p>
+            <div class="rec-links">
+              <a class="rec-link" href="https://open.spotify.com/show/033jeIrI22JSDNR6xJLl0b" target="_blank"><span class="play-icon">▶</span>「子どもたちの色選びと心理」</a>
+            </div>
+            <span class="kagaku-tag">色彩学 ／ 芸術学 ／ デザイン</span>
+          </div>
+        </div>
+      </details>
+
+      <!-- 11. 文理融合・学際領域 -->
+      <details class="field-card fc-bunri">
+        <summary>
+          <span class="field-emoji">🌐</span>
+          <span class="field-name">文理融合・学際領域</span>
+          <span class="channel-count">3チャンネル</span>
+          <span class="arrow">▶</span>
+        </summary>
+        <div class="field-content">
+          <div class="channel">
+            <div class="channel-title">QuizKnock <span class="media-badge">YouTube</span></div>
+            <p class="channel-desc">東大発のクイズ・知識系YouTube。文系・理系の壁を超えて、「知ること」の楽しさをエンタメにしているチャンネル。どんな分野に興味があるかわからないときの、最初の入口にぴったり。</p>
+            <div class="rec-links">
+              <a class="rec-link" href="https://www.youtube.com/watch?v=VuhpSBjK7Oc" target="_blank"><span class="play-icon">▶</span>「暇つぶしにおすすめQuizKnock動画12選」</a>
+            </div>
+            <span class="kagaku-tag">文理横断 ／ 科学コミュニケーション</span>
+          </div>
+          <div class="channel">
+            <div class="channel-title">学問のNUMA <span class="media-badge">YouTube・Podcast</span></div>
+            <p class="channel-desc">異なる分野の研究者が、ひとつのテーマを一緒に語る学際的コンテンツ。「学問の境界線って、どこにあるんだろう？」という問いから、自分が面白いと思う方向が見えてくるかもしれない。</p>
+            <div class="rec-links">
+              <a class="rec-link" href="https://www.youtube.com/channel/UC75Vs2RsP6ugzCctgOPPP0w" target="_blank"><span class="play-icon">▶</span>チャンネルで学問への問いを探す</a>
+            </div>
+            <span class="kagaku-tag">学際研究 ／ 科学哲学</span>
+          </div>
+          <div class="channel">
+            <div class="channel-title">JAIST変人ラジオ <span class="media-badge">Podcast</span></div>
+            <p class="channel-desc">北陸先端科学技術大学院大学の研究者たちが語る、ちょっとマニアックなラジオ。自然現象を数学や工学で解き明かす面白さ。「理系の研究って、こんなことを考えてるんだ」と実感できる。</p>
+            <div class="rec-links">
+              <a class="rec-link" href="https://www.youtube.com/watch?v=Q07zngFXaD0" target="_blank"><span class="play-icon">▶</span>「量子力学という方程式をコンピュータで解く」</a>
+            </div>
+            <span class="kagaku-tag">数理科学 ／ 工学 ／ 学際研究</span>
+          </div>
+        </div>
+      </details>
+
+    </div><!-- /field-grid -->
+  </div><!-- /section-body -->
+</div><!-- /big-section 1 -->
+
+<!-- ===== SECTION 2: 学部内から ===== -->
+<div class="big-section">
+  <div class="section-banner orange">
+    <div class="icon">📖</div>
+    <div class="section-title-wrap">
+      <span class="section-label">STEP 2</span>
+      <h2>【学部内からテーマを探す】</h2>
+    </div>
+    <div class="target-badge">気になる分野が見えてきた人向け</div>
+  </div>
+  <div class="section-body orange">
+    <p style="color:#5A4A3A; margin-bottom:16px;">気になる分野が見つかったら、次のリソースで「学部での学び」をより具体的にイメージしてみましょう。</p>
+
+    <div class="point-box">
+      <div class="point-title">💡 ポイント：「問い」と「学部」を一対一で結びつけないこと。</div>
+      <p>同じ問いでも、どの角度から研究するかで学部が変わります。</p>
+      <p>たとえば「なぜ日本では英語を話せる人が少ないのか？」という問いを考えると──</p>
+      <ul class="example-list">
+        <li>教育学（指導法の問題）</li>
+        <li>言語学（第二言語習得の特性）</li>
+        <li>心理学（学習意欲・動機づけ）</li>
+        <li>社会学（英語を使う環境の少なさ）</li>
+      </ul>
+      <div class="point-conclusion">「この分野に興味がある」ではなく、「この問いをどこから掘り下げたいか」を考えてみましょう。</div>
+    </div>
+
+    <table class="resource-table">
+      <thead>
+        <tr><th>リソース名</th><th>内容と特徴</th><th>リンク</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>みらいぶっく<br><span style="font-weight:400;font-size:11px;color:#8A7A6A;">（河合塾）</span></td>
+          <td>本や興味から学部・大学を探せる。「この分野が気になる」から学部・研究を逆引きできる</td>
+          <td><a class="open-btn" href="https://miraibook.jp/" target="_blank">開く</a></td>
+        </tr>
+        <tr>
+          <td>夢ナビ</td>
+          <td>大学教授が研究テーマを語る動画・解説が学問領域別に揃う。「こんな研究があるんだ」という発見ができる</td>
+          <td><a class="open-btn" href="https://yumenavi.info/" target="_blank">開く</a></td>
+        </tr>
+        <tr>
+          <td>サイエンスZERO<br><span style="font-weight:400;font-size:11px;color:#8A7A6A;">（NHK Eテレ）</span></td>
+          <td>最新の科学・研究をわかりやすく紹介するNHKの番組。理系分野の「今」を知れる</td>
+          <td><a class="open-btn" href="https://nhk.jp/zero" target="_blank">開く</a></td>
+        </tr>
+        <tr>
+          <td>視点・論点<br><span style="font-weight:400;font-size:11px;color:#8A7A6A;">（NHK）</span></td>
+          <td>様々な分野の専門家が社会問題を5分で語る番組。文系・理系問わずテーマが幅広い</td>
+          <td><a class="open-btn" href="https://www.web.nhk/tv/pl/series-tep-Y5P47Z7YVW" target="_blank">開く</a></td>
+        </tr>
+        <tr>
+          <td>UTokyo Channel<br><span style="font-weight:400;font-size:11px;color:#8A7A6A;">（東京大学）</span></td>
+          <td>東大の講義・研究・授業を公開しているYouTubeチャンネル。大学の「本物の授業」の雰囲気を体験したい人に</td>
+          <td><a class="open-btn" href="https://www.youtube.com/@UTokyoChannel" target="_blank">開く</a></td>
+        </tr>
+        <tr>
+          <td>JMOOC</td>
+          <td>日本の大学が提供するオンライン講義を無料で視聴できるサイト。様々な学部・分野の体系的な講義を試せる</td>
+          <td><a class="open-btn" href="https://www.jmooc.jp/" target="_blank">開く</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- OUTRO -->
+<div class="outro">
+  <div class="outro-card">
+    <div class="okasan-label">👓 おかんより</div>
+    <p>もし「この分野、気になってきたかも」ってなったら、<br>公式LINEから声かけてな。<br>あなたに合うコンテンツや探究のヒント、<br>一緒に考えるから。待っとるで。</p>
+  </div>
+</div>
+
+</body>
+</html>
