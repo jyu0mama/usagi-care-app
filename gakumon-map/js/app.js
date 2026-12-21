@@ -660,18 +660,18 @@ const App = (() => {
       </div>
 
       <div class="notebook-section">
-        <h3 class="nb-step-title"><span class="nb-step-num">3</span> 調べてみたこと・分かったこと</h3>
+        <h3 class="nb-step-title"><span class="nb-step-num">3</span> 志望大学の学びを深掘りする</h3>
         <div class="nb-subq">
-          <p class="nb-subq-label">大学HP・シラバス・研究室紹介などで見たこと</p>
-          <textarea class="nb-area nb-area-sm" data-key="step3a" placeholder="どんな研究室・授業があった？どんな研究テーマが並んでいた？">${esc(nb.step3a || '')}</textarea>
+          <p class="nb-subq-label">① 大学HP・シラバス・研究室紹介で気になった用語・キーワード・カリキュラム名</p>
+          <textarea class="nb-area nb-area-sm" data-key="step3a" placeholder="例：「行動経済学」「計量テキスト分析」「フィールドワーク演習」「○○ゼミ」…">${esc(nb.step3a || '')}</textarea>
         </div>
         <div class="nb-subq">
-          <p class="nb-subq-label">印象に残ったこと・驚いたこと</p>
-          <textarea class="nb-area nb-area-sm" data-key="step3b" placeholder="思っていたイメージと違った点　「こんなことも学ぶんだ」と思ったこと…">${esc(nb.step3b || '')}</textarea>
+          <p class="nb-subq-label">② ①の語について、調べたこと</p>
+          <textarea class="nb-area nb-area-sm" data-key="step3b" placeholder="どんな意味？どんな研究に使われる？この学部でどう学ぶ？…">${esc(nb.step3b || '')}</textarea>
         </div>
         <div class="nb-subq">
-          <p class="nb-subq-label">調べたら出てきた新しい疑問</p>
-          <textarea class="nb-area nb-area-sm" data-key="step3c" placeholder="もっと知りたいこと　次に調べてみたいキーワード…">${esc(nb.step3c || '')}</textarea>
+          <p class="nb-subq-label">③ 調べたら出てきた疑問点</p>
+          <textarea class="nb-area nb-area-sm" data-key="step3c" placeholder="もっと知りたいこと　次に調べてみたいキーワード　まだわからないこと…">${esc(nb.step3c || '')}</textarea>
         </div>
       </div>
 
@@ -736,10 +736,10 @@ const App = (() => {
         '  出会った場面: ' + (nb.step2a || '（未記入）'),
         '  引っかかった理由: ' + (nb.step2b || '（未記入）'),
         '',
-        '3. 調べてみたこと・分かったこと',
-        '  大学HP・シラバスで見たこと: ' + (nb.step3a || '（未記入）'),
-        '  印象に残ったこと: ' + (nb.step3b || '（未記入）'),
-        '  新しい疑問: ' + (nb.step3c || '（未記入）'),
+        '3. 志望大学の学びを深掘りする',
+        '  ①気になった用語・キーワード・カリキュラム名: ' + (nb.step3a || '（未記入）'),
+        '  ②①について調べたこと: ' + (nb.step3b || '（未記入）'),
+        '  ③調べたら出てきた疑問点: ' + (nb.step3c || '（未記入）'),
         '',
         '4. 次に調べたいこと',
         nb.step4 || '（未記入）',
