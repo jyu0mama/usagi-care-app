@@ -1,0 +1,9 @@
+[
+  { "id": "C01", "name": "人文科学", "icon": "📚", "color": "#E8D5C4" },
+  { "id": "C02", "name": "社会科学", "icon": "🏛️", "color": "#C4D5E8" },
+  { "id": "C03", "name": "理学・工学・情報", "icon": "⚙️", "color": "#C4E8D5" },
+  { "id": "C04", "name": "農学・生命・環境", "icon": "🌱", "color": "#D5E8C4" },
+  { "id": "C05", "name": "医療・福祉・健康", "icon": "🏥", "color": "#E8C4D5" },
+  { "id": "C06", "name": "教育・心理", "icon": "🧠", "color": "#D5C4E8" },
+  { "id": "C07", "name": "芸術・デザイン・スポーツ・生活", "icon": "🎨", "color": "#E8E8C4" }
+]
