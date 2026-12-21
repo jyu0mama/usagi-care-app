@@ -1,4 +1,4 @@
-const CACHE = 'gakumon-map-v1';
+const CACHE = 'gakumon-map-v2';
 const ASSETS = [
   './',
   './index.html',
