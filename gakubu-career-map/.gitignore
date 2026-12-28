@@ -1,0 +1,9 @@
+src/
+data/
+scripts/
+_patch.py
+*.md
+*.txt
+*.py
+*.json
+__pycache__/

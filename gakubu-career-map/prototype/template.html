@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><title>学部別キャリアMAP</title>
+<meta name="claude:search" content="学部別キャリアMAP。大学の30の学問を、卒業後の就職先や仕事内容から逆に理解するための親子向けガイド。学部ごとの就職先の割合、仕事カード、入学後のギャップ、親子メモを、白と淡い青の落ち着いた見た目で見られる。進路・学部選びツール。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141b24);--ink:light-dark(#26364a,#e3eaf2);--sub:light-dark(#566678,#a9b7c7);--sign:light-dark(#e8f0f8,#1b2836);--on:light-dark(#1f3f66,#d5e5f6);--soft:light-dark(#f6f9fc,#18212c);--line:light-dark(#d5e0eb,#33445a);--bar:light-dark(#a9c4df,#48678a);--hot:light-dark(#1f5a96,#9cc8f5);--blue:light-dark(#2b659f,#9cc8f5);--fill:light-dark(#2f659b,#3f78b0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.7 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip;line-break:strict;word-break:auto-phrase}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
+h1{font-size:clamp(28px,6.4vw,46px);line-height:1.2;font-weight:700;text-wrap:balance}h2{font-size:clamp(22px,4.4vw,30px);line-height:1.3;font-weight:700;text-wrap:balance}h3{font-size:18px;line-height:1.4;font-weight:700}
+a{color:var(--blue)}button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;text-align:start}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.band{padding:clamp(28px,5vw,56px) max(5vw,16px)}.in{max-width:1080px;margin:auto}.soft{background:var(--soft)}.sign{background:var(--sign);color:var(--on)}
+.sm{font-size:14px;color:var(--sub)}.sign .sm{color:var(--sub)}.sign .lead{color:var(--ink)}h1,h2,h3{color:var(--on)}.lead{max-width:44em;margin-top:12px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));margin-top:20px}
+.src{font-size:13px;color:var(--sub);margin-top:14px}.src a{color:inherit}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;padding:0 max(3vw,8px);overflow-x:auto}
+nav a{color:var(--sub);text-decoration:none;padding:12px 12px;min-height:48px;white-space:nowrap;font-weight:700;font-size:15px}nav a[aria-current]{color:var(--blue);box-shadow:inset 0 -3px var(--blue)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* 出口案内板 */
+.board{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 0;margin-top:24px}
+.board a,.board .row{display:grid;grid-template-columns:52px 1fr auto;gap:14px;align-items:center;color:var(--on);text-decoration:none;padding:14px 18px;min-height:76px}
+.board>*+*{border-top:1px solid var(--line)}.board b{font-size:clamp(18px,3.4vw,23px);font-weight:700;line-height:1.35;display:block}.board small{font-size:14px;color:var(--sub)}
+.ex{width:52px;height:52px;border-radius:10px;background:var(--sign);color:var(--blue);display:grid;place-items:center}.ex svg{width:34px}
+.arr{font-size:26px;color:var(--blue)}
+/* バー */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}.tabs button{min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:6px;font-weight:700;font-size:15px;line-height:1.35}.tabs [aria-pressed=true]{background:var(--fill);color:#fff;border-color:var(--fill)}
+.bars li{display:grid;grid-template-columns:minmax(0,10.5em) 1fr 3.6em;gap:10px;align-items:center;padding:5px 0;font-size:15px;line-height:1.35}.bars i{display:block;height:18px;border-radius:0 3px 3px 0;background:var(--bar);min-width:2px}.bars .med i{background:var(--hot)}.bars .med{color:var(--hot);font-weight:700}.bars b{text-align:end;font-variant-numeric:tabular-nums}
+@media(max-width:480px){.bars li{grid-template-columns:7.6em 1fr 3.4em;font-size:14px}}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0 10px}.cmp div{border-top:2px solid var(--blue);padding-top:8px}.cmp b{display:block;font-size:clamp(40px,11vw,72px);font-weight:700;line-height:1.1}.cmp small{font-size:.4em}
+/* カード */
+.field{border-top:2px solid var(--bar);padding-top:12px}.field .q{font-weight:700;font-size:18px;line-height:1.45;margin:2px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.chips span{background:var(--soft);padding:2px 10px;border-radius:4px;font-size:14px}.soft .chips span{background:var(--bg)}
+.chips a{display:inline-flex;align-items:center;min-height:44px;padding:4px 12px;border:1px solid var(--line);border-radius:6px;text-decoration:none;color:var(--ink);font-weight:700;font-size:14px;background:var(--bg)}
+.dist{margin-top:28px}.dist>header{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center}.mk{color:var(--blue);display:inline-flex;gap:3px;flex:none}.mk i{width:13px;height:26px;border:2px solid currentColor;border-radius:3px}.mk .on{background:currentColor}
+.job{display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:16px;color:var(--ink);text-decoration:none}.job:hover{border-color:var(--blue)}.job p{font-size:15px;margin-top:4px}.job .why{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.ev{font-size:13px;color:var(--sub);margin-top:auto;padding-top:10px}
+details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}summary{cursor:pointer;padding:12px 0;min-height:48px;font-weight:700}summary span{font-weight:500;font-size:14px;color:var(--sub);margin-inline-start:8px}details>div{padding:0 0 18px 18px}
+.dots{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,138px),1fr));gap:6px;margin:18px 0}.dots li{padding:8px 10px;font-size:13px;line-height:1.4;min-height:52px;display:flex;align-items:center;border:1px solid var(--line);border-radius:4px}.dots .on{background:var(--sign);color:var(--on);border-color:var(--bar);font-weight:700}
+.pair{display:grid;gap:4px 24px;grid-template-columns:1fr 1.5fr;padding:14px 0;border-top:1px solid var(--line)}.pair p:first-child{color:var(--sub)}.pair p:last-child{font-weight:700}@media(max-width:600px){.pair{grid-template-columns:1fr}}
+.list li{padding:12px 0;border-top:1px solid var(--line);font-weight:700}
+input[type=search]{width:100%;max-width:480px;min-height:48px;padding:8px 14px;border:1px solid var(--line);border-radius:6px;background:var(--bg);font-size:16px}.dots.big{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}.dots.big li{font-size:15px;font-weight:700}textarea{width:100%;min-height:88px;padding:12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);font-size:16px}label{display:block;font-weight:700;margin:18px 0 6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 20px;background:var(--fill);color:#fff;border-radius:6px;font-weight:700;text-decoration:none;margin-top:16px}.btn.ghost{background:var(--bg);color:var(--blue);border:1px solid var(--blue)}
+.cat{padding:12px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:11em 1fr;gap:4px 16px}@media(max-width:600px){.cat{grid-template-columns:1fr}}.cat p{display:flex;flex-wrap:wrap;gap:8px}.cat a{display:inline-flex;align-items:center;min-height:44px;padding:4px 14px;border:1px solid var(--line);border-radius:6px;font-weight:700;text-decoration:none}
+.note{background:var(--soft);color:var(--sub);border-top:1px solid var(--line);font-size:13px;padding:8px max(5vw,16px);line-height:1.6}
+</style></head><body>
+<nav aria-label="メニュー"><a href="#home">ホーム</a><a href="#gakubu">学部から</a><a href="#jobs">仕事から</a><a href="#memo">親子メモ</a></nav>
+<main id="app" tabindex="-1" style="outline:0"></main>
+<p class="note" id="note">就職の数字は各大学が公表したものです（2026年12月確認）。仕事の説明は一般的な内容で、会社や職場によって違います。資格や入試の条件は、最新の公式情報で確かめてください。</p>
+<script>{
+const DB=/*DATA*/null;
+const $=(s,r=document)=>r.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const app=$('#app'),by=(a,id)=>a.find(x=>x.id===id);
+const KEY='career-map_v1';let mem={jobs:[],domains:[],answers:{},ask:''};
+try{mem={...mem,...JSON.parse(localStorage.getItem(KEY)||'{}')};
+const old={J001:'research',J002:'hr',J003:'sales',J004:'planning',J005:'se',J006:'ux',J007:'cpp',J008:'court',J009:'childsupport',J010:'civil',D026:'shinri'};
+mem.jobs=mem.jobs.map(x=>old[x]||x);mem.domains=mem.domains.map(x=>old[x]||x);mem.answers=Object.fromEntries(Object.entries(mem.answers).map(([k,v])=>[k.replace(/^d026-/,'shinri-'),v]))}catch{}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(mem))}catch{}};
+const DIST={near:['専門が近い','学んだ内容が、仕事の中身と重なる',2],required:['資格・専門が必要','決められた学びや資格がないと就けない',3],open:['学部不問が多い','学びで得た力は活きるが、ほかの学部からも就ける',1]};
+const EV={alumni:'卒業生の仕事例あり',employer:'大学の就職先に関連する会社あり（職種は非公表）',system:'国の制度など公的資料で確認',jobtag:'厚生労働省のjob tagで専攻を確認',stat:'大学の就職データで確認',editorial:'学びと仕事内容からの整理'};
+const mark=d=>`<span class="mk" aria-hidden="true">${[1,2,3].map(i=>`<i class="${i<=DIST[d][2]?'on':''}"></i>`).join('')}</span>`;
+const src=ids=>ids?.length?`<p class="src">出典：${ids.map(i=>by(DB.sources,i)).map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>`).join('、')}（2026年12月確認）</p>`:'';
+const exit='<span class="ex" aria-hidden="true"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M18 4H5v26h13M12 17h17M23 10l7 7-7 7"/></svg></span>';
+const saveBtn=(k,id)=>`<button class="btn ghost" data-save="${k}" data-id="${id}" aria-pressed="${mem[k].includes(id)}">${mem[k].includes(id)?'親子メモに保存済み':'親子メモに保存'}</button>`;
+const jobCard=(j,l)=>`<a class="job" href="#job-${j.slug}"><h3>${esc(j.name)}</h3><p>${esc(j.oneLine)}</p>${l?`<p class="why">${esc(l.reason)}</p>${l.evidence==='editorial'?'':`<p class="ev">${EV[l.evidence]}</p>`}`:''}</a>`;
+let outId=null,verb='',word='';const J=id=>by(DB.jobs,id),short=j=>j.name.replace(/（.*/,'');
+
+const home=()=>`<section class="band sign"><div class="in"><h1>出口から、学部の中身を見てみよう</h1><p class="lead">卒業した人がどんな仕事をしているかを知ると、その学部で何を学ぶのかが見えてきます。</p>
+<div class="board"><a href="#gakubu">${exit}<span><b>学部から見る</b><small>気になる学部の、卒業後の行き先を知る</small></span><span class="arr" aria-hidden="true">→</span></a><a href="#jobs">${exit}<span><b>仕事から見る</b><small>まだ学びたいことが決まっていない人へ</small></span><span class="arr" aria-hidden="true">→</span></a></div></div></section>
+<section class="band"><div class="in"><h2>学部と仕事の「近さ」は3種類</h2><p class="lead">「この学部でないと就けない仕事」は一部です。どの学部からでも就ける仕事もたくさんあります。</p><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))">${['required','near','open'].map(d=>`<div class="field">${mark(d)}<h3>${DIST[d][0]}</h3><p>${DIST[d][1]}</p></div>`).join('')}</div></div></section>
+<section class="band soft"><div class="in"><h2>このツールで考える3つのこと</h2><ol class="list" style="margin-top:14px"><li>何を学ぶのか：専門分野と、そこで出会う問い</li><li>どう学ぶのか：実験、統計、実習など、入学後の毎日</li><li>どう活かすのか：身につく力と、卒業後の仕事</li></ol></div></section>`;
+
+const gakubu=()=>`<section class="band sign"><div class="in"><h1>学部から見る</h1><p class="lead">気になる学問を選んでください。学部の名前は大学によって違います。</p></div></section><section class="band"><div class="in">${DB.catalog.map(([c,xs])=>`<div class="cat"><h3>${c}</h3><p>${xs.map(x=>{const d=DB.domains.find(d=>d.name===x);return `<a href="#gakubu-${d.slug}">${x}</a>`}).join('')}</p></div>`).join('')}</div></section>`;
+
+const chart=d=>{const os=DB.outcomes.filter(o=>o.domainId===d.id),o=by(os,outId)||os[0],dup=x=>os.some(y=>y!==x&&y.university===x.university&&y.gradYear===x.gradYear&&y.level===x.level),mx=Math.max(30,...o.rows.map(r=>r[1]));return `<div class="tabs" role="group" aria-label="大学と年度">${os.map(x=>`<button id="t-${x.id}" data-out="${x.id}" aria-pressed="${x===o}">${x.university.replace(/大学$/,'')}${x.level==='大学院'?' 大学院':dup(x)?' '+x.faculty.replace(/学科$|学部$/,'').replace('学部（業種）','（業種）'):''} ${x.yearLabel||x.gradYear||''}</button>`).join('')}</div>
+<h3>${o.university} ${o.faculty.replace('（業種）','')}</h3><p class="sm">${o.gradYear?(o.yearLabel||o.gradYear)+'年度の卒業・修了生。':''}${{業種:'就職した会社の業種の割合',職種:'就いた仕事の種類の割合',進路:'卒業後の進路の割合'}[o.kind]}。${o.note}</p><ul class="bars" style="margin-top:12px">${o.rows.map(([n,v])=>`<li class="${d.highlight&&n.includes(d.highlight)?'med':''}"><span>${n}</span><i style="width:${v/mx*100}%"></i><b>${v.toFixed(1)}%</b></li>`).join('')}</ul>${src([o.sourceId])}<p class="src" style="margin-top:4px">分け方は大学ごとに違うため、大学どうしの数字は単純に比べられません。</p>`};
+
+const domain=d=>{const L=DB.links.filter(l=>l.domainId===d.id),g=d.learn,os=DB.outcomes.filter(o=>o.domainId===d.id),
+top=new Set(os.flatMap(o=>[...o.rows].sort((a,b)=>b[1]-a[1]).slice(0,6).map(x=>x[0]))),
+inds=DB.industries.map(x=>({...x,js:x.jobs.filter(id=>L.some(l=>l.jobId===id)),hit:[...top].some(n=>new RegExp(x.match).test(n))})).filter(x=>x.hit||x.js.length>1).sort((a,b)=>b.hit-a.hit);
+return `
+<section class="band sign"><div class="in"><p style="font-weight:700">${d.name}の出口</p><h1>${d.headline}</h1><p class="lead">${d.lead}</p>
+${d.compare?`<div class="cmp">${d.compare.items.map(([n,v])=>`<div>${n}<b>${v}<small>%</small></b></div>`).join('')}</div><p class="sm">${d.compare.label}</p><p class="lead" style="font-weight:700">${d.compare.text}</p>`:''}</div></section>
+<section class="band"><div class="in"><h2>卒業後の行き先は？</h2><div class="field" style="margin:0 0 16px"><p><b>これは、下に書いた大学の、ある年度の例です。</b>同じ学部名でも、大学によって大きく違います。志望校の数字は、必ずその大学の公式サイトで確かめてください。</p></div><div id="chart">${chart(d)}</div></div></section>
+<section class="band soft"><div class="in"><h2>何を学ぶ？ ${d.fields.length}つの専門分野</h2><div class="grid">${d.fields.map(f=>`<div class="field"><p class="sm">${f.name}</p><p class="q">${f.question}</p><p style="font-size:15px">${f.learn}</p><div class="chips">${f.powers.map(p=>`<span>${p}</span>`).join('')}</div><p class="sm" style="margin-top:12px">つながる仕事</p><div class="chips" style="margin-top:4px">${L.filter(l=>l.via.includes(f.id)).map(l=>`<a href="#job-${l.jobId}">${short(J(l.jobId))}</a>`).join('')}</div></div>`).join('')}</div></div></section>
+<section class="band"><div class="in"><h2>どう学ぶ？ ${g.title}</h2>${g.curriculum?`<p class="lead">${g.text}</p><ul class="dots">${g.curriculum.hit.map(x=>`<li class="on">${x}</li>`).join('')}${g.curriculum.rest.map(x=>`<li>${x}</li>`).join('')}</ul>${src(g.sourceIds)}`:`<ul class="dots big">${g.methods.map(x=>`<li class="on">${x}</li>`).join('')}</ul>`}
+<h3 style="margin:32px 0 8px">「思ってたのと違う」を防ぐ</h3>${g.pairs.map(([a,b])=>`<div class="pair"><p>イメージ：${a}</p><p>実際：${b}</p></div>`).join('')}</div></section>
+<section class="band soft"><div class="in"><h2>どう活かす？ 仕事との近さで見る</h2><p class="lead">学ぶ内容と仕事内容の重なりをもとに整理しています。その学部から必ず就ける、という意味ではありません。公的資料や大学のデータで裏付けがあるものには、その根拠を書いています。</p>${['required','near','open'].map(k=>[k,L.filter(l=>l.distance===k)]).filter(x=>x[1].length).map(([k,ls])=>`<div class="dist"><header>${mark(k)}<div><h3>${DIST[k][0]}</h3><p class="sm">${DIST[k][1]}</p></div></header><div class="grid" style="margin-top:12px">${ls.map(l=>jobCard(J(l.jobId),l)).join('')}</div></div>`).join('')}</div></section>
+<section class="band"><div class="in"><h2>業界は何をしている？</h2><p class="lead">グラフに出てきた業界と、そこにある仕事の例です。</p><div style="margin-top:16px">${inds.map((x,i)=>`<details ${i?'':'open'}><summary>${x.name}<span>${x.does}</span></summary><div>${x.js.length?`<div class="chips" style="margin:0">${x.js.map(id=>`<a href="#job-${id}">${short(J(id))}</a>`).join('')}</div>`:`<p class="sm">仕事の例は「<a href="#jobs">仕事から見る</a>」で探せます。</p>`}</div></details>`).join('')}</div>${d.companies.length?`<h3 style="margin-top:28px">就職先として考えられる企業・団体の一例</h3><p style="margin-top:4px">${d.companies.join('、')}</p><div class="field" style="margin-top:14px"><p><b>志望校が決まったら、就職先は必ずその大学の公式サイトで調べてください。</b></p><p class="sm">就職先は大学によって大きく違います。ここにあるのは、下の大学の卒業生の就職先からひろった、この学びから考えられる一例です。どの仕事をしているかまでは公表されていません。</p></div>${src(d.companySourceIds)}`:''}</div></section>
+${d.stories.length?`<section class="band soft"><div class="in"><h2>卒業生はこう活かしている</h2><div class="grid">${d.stories.map(s=>`<div class="field"><h3>${s.who}</h3><p class="sm">${s.from}</p><p style="margin-top:8px;font-size:15px">${s.text}</p>${src(s.sourceIds)}</div>`).join('')}</div></div></section>`:''}
+<section class="band${d.stories.length?'':' soft'}"><div class="in"><h2>オープンキャンパスで確かめること</h2><ul class="list" style="margin-top:14px">${d.checkpoints.map(x=>`<li>${x}</li>`).join('')}</ul></div></section>
+<section class="band sign"><div class="in"><h2>親子で話してみよう</h2>${d.questions.map((q,i)=>`<label for="q-${d.slug}-${i}">${q}</label><textarea id="q-${d.slug}-${i}" data-q="${d.slug}-${i}" style="color:var(--ink)">${esc(mem.answers[d.slug+'-'+i]||'')}</textarea>`).join('')}<p class="sm" style="margin-top:8px">書いた内容は、この端末の中だけに残ります。</p>${saveBtn('domains',d.id)}  <a class="btn" href="#jobs">ほかの仕事も見る</a></div></section>`};
+
+const jobList=()=>{const w=word.trim().toLowerCase(),x=DB.jobs.filter(j=>(!verb||j.verbs.includes(verb))&&(!w||[j.name,j.oneLine,...j.industries,...j.powers].join(' ').toLowerCase().includes(w)));return `<p class="sm" role="status">${x.length}件の仕事</p><div class="grid" style="margin-top:10px">${x.map(j=>jobCard(j)).join('')}</div>`};
+const jobs=()=>{const vs=[...new Set(DB.jobs.flatMap(j=>j.verbs))];return `<section class="band sign"><div class="in"><h1>どんなことをする仕事が気になる？</h1><p class="lead">仕事の名前を知らなくても大丈夫。「していること」から選んでみましょう。</p></div></section><section class="band"><div class="in"><label for="word" style="margin-top:0">言葉でさがす</label><input id="word" type="search" value="${esc(word)}" placeholder="例：食品、病院、データ"><div class="tabs" role="group" aria-label="していることで絞りこむ">${['',...vs].map((v,i)=>`<button id="v-${i}" data-verb="${v}" aria-pressed="${v===verb}">${v||'すべて'}</button>`).join('')}</div><div id="jl">${jobList()}</div></div></section>`};
+
+const job=j=>{const L=DB.links.filter(l=>l.jobId===j.id).sort((a,b)=>DIST[b.distance][2]-DIST[a.distance][2]);return `<section class="band sign"><div class="in"><p style="font-weight:700">${j.verbs.join('・')}仕事</p><h1>${j.name}</h1><p class="lead" style="font-weight:700;font-size:18px">${j.oneLine}</p></div></section>
+<section class="band"><div class="in"><h2>していること</h2><ul class="list" style="margin-top:14px">${j.tasks.map(t=>`<li>${t}</li>`).join('')}</ul><div class="grid" style="margin-top:32px"><div class="field"><h3>使う力</h3><div class="chips">${j.powers.map(p=>`<span>${p}</span>`).join('')}</div></div><div class="field"><h3>働く場所</h3><p>${j.industries.join('、')}</p></div><div class="field"><h3>就くまで</h3><p>${j.entry}</p><p class="sm" style="margin-top:8px">条件は変わることがあります。受ける年の公式ページや募集案内で必ず確かめてください。</p></div></div>${src(j.sourceIds)}</div></section>
+<section class="band soft"><div class="in"><h2>つながる学部</h2><p class="lead">${L.length}${L.length<10?'つ':''}の学問とつながります。${L.every(l=>l.distance==='open')?'どの学部の学びも活かせる仕事として整理しています。':''}</p>${L.map(l=>{const d=by(DB.domains,l.domainId);return `<div class="dist" style="margin-top:18px"><header>${mark(l.distance)}<div><h3><a href="#gakubu-${d.slug}">${d.name}</a></h3><p class="sm">${d.facultyLabel}／${DIST[l.distance][0]}</p></div></header><p style="margin-top:10px">${l.reason}</p><p class="sm">根拠：${EV[l.evidence]}${l.evidenceNote?'。'+l.evidenceNote:''}</p>${src(l.sourceIds)}</div>`}).join('')}${saveBtn('jobs',j.id)}</div></section>`};
+
+const memo=()=>{const js=mem.jobs.map(i=>by(DB.jobs,i)).filter(Boolean),ds=mem.domains.map(i=>by(DB.domains,i)).filter(Boolean);return `<section class="band sign"><div class="in"><h1>親子メモ</h1><p class="lead">気になった仕事と学部、話したことを1枚にまとめます。</p></div></section><section class="band"><div class="in"><div class="grid" style="margin-top:0"><div class="field"><h3>気になる学部</h3>${ds.length?`<div class="chips">${ds.map(d=>`<a href="#gakubu-${d.slug}">${d.name}</a>`).join('')}</div>`:'<p class="sm">学部のページの「親子メモに保存」を押すと、ここに並びます。</p>'}</div><div class="field"><h3>気になる仕事</h3>${js.length?`<div class="chips">${js.map(j=>`<a href="#job-${j.slug}">${j.name}</a>`).join('')}</div>`:'<p class="sm">仕事のページの「親子メモに保存」を押すと、ここに並びます。</p>'}</div></div>
+${DB.domains.flatMap(d=>d.questions.map((q,i)=>[q,mem.answers[d.slug+'-'+i]])).filter(x=>x[1]).map(([q,a])=>`<div class="pair" style="margin-top:20px"><p>${q}</p><p>${esc(a)}</p></div>`).join('')}
+<label for="ask">学校やオープンキャンパスで聞きたいこと</label><textarea id="ask">${esc(mem.ask)}</textarea><button class="btn" id="copy">メモをコピー</button> <span id="copied" class="sm" role="status"></span></div></section>`};
+
+const route=(top=true)=>{const h=location.hash.slice(1)||'home';let m;const d=(m=h.match(/^gakubu-(.+)/))&&DB.domains.find(x=>x.slug===m[1]),j=(m=h.match(/^job-(.+)/))&&DB.jobs.find(x=>x.slug===m[1]);
+app.innerHTML=d?domain(d):j?job(j):h==='gakubu'?gakubu():h==='jobs'?jobs():h==='memo'?memo():home();
+if(d)outId=null;const cur=d||h==='gakubu'?'#gakubu':j||h==='jobs'?'#jobs':h==='memo'?'#memo':'#home';document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')===cur?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(top)scrollTo(0,0)};
+addEventListener('hashchange',()=>route());
+app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const t=b.dataset;
+if(t.out){outId=t.out;const o=by(DB.outcomes,outId);$('#chart').innerHTML=chart(by(DB.domains,o.domainId));$('#t-'+outId).focus()}
+if('verb'in t){verb=t.verb;document.querySelectorAll('[data-verb]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#jl').innerHTML=jobList()}
+if(t.save){const a=mem[t.save],i=a.indexOf(t.id);i<0?a.push(t.id):a.splice(i,1);save();b.outerHTML=saveBtn(t.save,t.id);$(`[data-save="${t.save}"]`).focus()}
+if(b.id==='copy'){const L=['【親子メモ】','気になる学部：'+(mem.domains.map(i=>by(DB.domains,i)?.name).join('、')||'まだなし'),'気になる仕事：'+(mem.jobs.map(i=>by(DB.jobs,i)?.name).join('、')||'まだなし'),...DB.domains.flatMap(d=>d.questions.map((q,i)=>mem.answers[d.slug+'-'+i]?`Q. ${q}\nA. ${mem.answers[d.slug+'-'+i]}`:'')).filter(Boolean),'聞きたいこと：'+(mem.ask||'まだなし')];
+(navigator.clipboard?navigator.clipboard.writeText(L.join('\n')):Promise.reject()).then(()=>$('#copied').textContent='コピーしました').catch(()=>$('#copied').textContent='コピーできませんでした。画面を長押しして選んでください')}});
+app.addEventListener('input',e=>{const t=e.target;if(t.id==='word'){word=t.value;$('#jl').innerHTML=jobList();return}if(t.dataset.q)mem.answers[t.dataset.q]=t.value;else if(t.id==='ask')mem.ask=t.value;else return;save()});
+route();
+}</script></body></html>
